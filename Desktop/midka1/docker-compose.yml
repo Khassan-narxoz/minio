@@ -1,0 +1,51 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    ports: 
+      - "4000:4000"
+    depends_on:
+      - db
+      - minio
+    environment:
+      - MINIO_ACCESS_KEY=khasan
+      - MINIO_SECRET_KEY=khasan@12
+      - MINIO_ENDPOINT=minio
+      - MINIO_BUCKET=my-bucket
+      - PGHOST=db
+      - PGPORT=5432
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=hasan200476h@
+      - POSTGRES_DB=MinioDB
+      - PORT=4000
+    volumes: 
+      - .:/app
+  db: 
+    image: postgres:10
+    platform: linux/amd64
+    restart: always
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=hasan200476h@
+      - POSTGRES_DB=MinioDB
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      
+  minio:
+    image: minio/minio
+    container_name: 'minio-server'
+    ports: 
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=khasan
+      - MINIO_ROOT_PASSWORD=khasan@12
+    command: server /data --console-address ":9001"
+    volumes: 
+      - minio_data:/data   
+volumes:
+  db_data:
+  minio_data:
+
